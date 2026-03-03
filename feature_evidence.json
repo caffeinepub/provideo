@@ -1,0 +1,326 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-build-an-onboarding-flow-shown-once-after-first-login-1-a-permissions-request-screen-that-explains-camera-microphone-and-location-access-and-prompts-the-browser-permissions-api-2-a-4-slide-welcome-tutorial-carousel-explaining-how-to-match-call-earn-coins-and-stay-safe-3-a-profile-setup-form-capturing-name-gender-male-female-other-bio-and-up-to-5-profile-photo-uploads",
+      "featureTitle": "Build an onboarding flow shown once after first login: (1) a permissions request screen that explains Camera, Microphone, and Location access and prompts the browser permissions API; (2) a 4-slide welcome tutorial carousel explaining how to match, call, earn coins, and stay safe; (3) a profile setup form capturing name, gender (Male/Female/Other), bio, and up to 5 profile photo uploads.",
+      "files": [
+        "frontend/src/components/OnboardingFlow.tsx",
+        "frontend/src/components/PermissionsRequest.tsx",
+        "frontend/src/components/ProfileSetupForm.tsx",
+        "frontend/src/components/TutorialCarousel.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "invite-links@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-home-screen-with-a-large-centered-start-button-that-triggers-an-animated-radar-scanning-pulse-effect-css-or-three-js-canvas-below-the-button-show-the-user-s-current-coin-balance-and-a-gender-indicator-implement-a-mock-random-match-queue-in-the-backend-matchmaking-pool-that-pairs-two-waiting-users",
+      "featureTitle": "Create a Home screen with a large centered 'Start' button that triggers an animated radar/scanning pulse effect (CSS or Three.js canvas). Below the button show the user's current coin balance and a gender indicator. Implement a mock random-match queue in the backend (matchmaking pool) that pairs two waiting users.",
+      "files": [
+        "frontend/src/index.css",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "invite-links@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-discovery-feed-page-displaying-user-posted-short-video-clips-and-photo-posts-in-a-vertical-scroll-instagram-reels-stories-style-each-post-shows-the-author-avatar-username-vip-badge-if-applicable-a-like-button-and-a-comment-count-implement-backend-functions-createpost-mediaurl-mediatype-caption-getposts-page-likepost-postid",
+      "featureTitle": "Build a Discovery Feed page displaying user-posted short video clips and photo posts in a vertical scroll (Instagram Reels/Stories style). Each post shows the author avatar, username, VIP badge if applicable, a like button, and a comment count. Implement backend functions: createPost(mediaUrl, mediaType, caption), getPosts(page), likePost(postId).",
+      "files": [
+        "frontend/src/pages/DiscoveryFeedPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "invite-links@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-top-users-leaderboard-page-showing-the-most-popular-users-ranked-by-total-diamonds-earned-provide-three-tabs-daily-weekly-monthly-each-row-shows-rank-number-user-avatar-name-vip-badge-and-diamond-count-backend-must-expose-getleaderboard-period-daily-weekly-monthly-returning-top-50-users",
+      "featureTitle": "Build a Top Users leaderboard page showing the most popular users ranked by total diamonds earned. Provide three tabs: Daily, Weekly, Monthly. Each row shows rank number, user avatar, name, VIP badge, and diamond count. Backend must expose getLeaderboard(period: 'daily'|'weekly'|'monthly') returning top 50 users.",
+      "files": [
+        "frontend/src/pages/LeaderboardPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "invite-links@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-the-video-call-screen-ui-with-the-following-controls-mute-toggle-camera-flip-flashlight-toggle-text-chat-panel-slide-up-end-call-button-beauty-mode-toggle-ar-mask-selector-dog-ears-crown-hearts-sunglasses-rendered-via-css-overlays-or-canvas-and-a-virtual-gift-panel-show-a-screen-blur-overlay-on-both-sides-until-both-users-press-accept-display-a-smart-timer-countdown-showing-remaining-call-time-calculated-as-coinbalance-64-minutes-decrementing-in-real-time",
+      "featureTitle": "Build the Video Call screen UI with the following controls: Mute toggle, Camera flip, Flashlight toggle, Text chat panel (slide-up), End call button, Beauty+ mode toggle, AR Mask selector (dog ears, crown, hearts, sunglasses — rendered via CSS overlays or canvas), and a virtual gift panel. Show a Screen Blur overlay on both sides until both users press 'Accept'. Display a Smart Timer countdown showing remaining call time calculated as (coinBalance / 64) minutes, decrementing in real time.",
+      "files": [
+        "frontend/src/pages/VideoCallPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "invite-links@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-the-coin-wallet-page-showing-current-coin-balance-current-diamond-balance-transaction-history-last-20-entries-a-recharge-button-and-a-convert-diamonds-button-backend-must-store-transaction-logs-with-type-earned-spent-recharged-converted-amount-timestamp-and-description",
+      "featureTitle": "Build the Coin Wallet page showing: current coin balance, current diamond balance, transaction history (last 20 entries), a Recharge button, and a Convert Diamonds button. Backend must store transaction logs with type (earned, spent, recharged, converted), amount, timestamp, and description.",
+      "files": [
+        "frontend/src/pages/WalletPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "invite-links@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-daily-tasks-system-tasks-include-watch-3-videos-20-coins-complete-2-calls-30-coins-post-a-story-15-coins-invite-a-friend-50-coins-backend-tracks-daily-task-completion-per-user-and-resets-at-midnight-utc-expose-getdailytasks-completetask-taskid-which-awards-coins-if-not-already-completed-today",
+      "featureTitle": "Implement a Daily Tasks system. Tasks include: 'Watch 3 videos' (+20 coins), 'Complete 2 calls' (+30 coins), 'Post a story' (+15 coins), 'Invite a friend' (+50 coins). Backend tracks daily task completion per user and resets at midnight UTC. Expose getDailyTasks(), completeTask(taskId) which awards coins if not already completed today.",
+      "files": [
+        "frontend/src/pages/DailyTasksPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "invite-links@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-lucky-wheel-feature-a-spinning-wheel-with-8-segments-prizes-10-coins-50-coins-100-coins-200-coins-vip-1-day-trial-5-coins-30-coins-try-again-users-get-one-free-spin-per-day-extra-spins-cost-20-coins-each-animate-the-wheel-spin-with-three-js-or-css-transform-rotation-backend-spinwheel-checks-eligibility-deducts-coins-if-extra-spin-picks-a-prize-records-it-and-returns-the-result",
+      "featureTitle": "Build a Lucky Wheel feature: a spinning wheel with 8 segments (prizes: 10 coins, 50 coins, 100 coins, 200 coins, VIP 1-day trial, 5 coins, 30 coins, Try Again). Users get one free spin per day. Extra spins cost 20 coins each. Animate the wheel spin with Three.js or CSS transform rotation. Backend: spinWheel() checks eligibility, deducts coins if extra spin, picks a prize, records it, and returns the result.",
+      "files": [
+        "frontend/src/pages/LuckyWheelPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "invite-links@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-friends-social-system-after-a-random-match-call-ends-both-users-are-prompted-to-add-each-other-as-friends-implement-follow-unfollow-for-discovery-feed-creators-backend-sendfriendrequest-userid-acceptfriendrequest-requestid-getfriendlist-followuser-userid-unfollowuser-userid-getfollowing",
+      "featureTitle": "Build a Friends & Social system: after a random match call ends, both users are prompted to add each other as friends. Implement Follow/Unfollow for discovery feed creators. Backend: sendFriendRequest(userId), acceptFriendRequest(requestId), getFriendList(), followUser(userId), unfollowUser(userId), getFollowing().",
+      "files": [
+        "frontend/src/pages/FriendsListPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "invite-links@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-private-messaging-system-for-friends-each-conversation-thread-supports-text-messages-voice-note-uploads-stored-as-audio-urls-and-private-photo-sharing-implement-backend-sendmessage-friendid-content-type-text-voice-photo-getmessages-friendid-page-markread-conversationid-messages-are-stored-per-conversation-ordered-by-timestamp",
+      "featureTitle": "Build a Private Messaging system for friends. Each conversation thread supports text messages, voice note uploads (stored as audio URLs), and private photo sharing. Implement backend: sendMessage(friendId, content, type: 'text'|'voice'|'photo'), getMessages(friendId, page), markRead(conversationId). Messages are stored per conversation ordered by timestamp.",
+      "files": [
+        "frontend/src/pages/MessagesPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "invite-links@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-report-block-functionality-during-or-after-any-call-or-on-any-user-profile-show-a-report-button-report-form-collects-reason-nudity-harassment-spam-fake-profile-other-and-optional-description-block-instantly-removes-the-user-from-matches-and-friend-suggestions-backend-reportuser-targetid-reason-description-blockuser-targetid-getblockedusers-unblockuser-targetid",
+      "featureTitle": "Implement Report & Block functionality. During or after any call or on any user profile, show a Report button. Report form collects reason (nudity, harassment, spam, fake profile, other) and optional description. Block instantly removes the user from matches and friend suggestions. Backend: reportUser(targetId, reason, description), blockUser(targetId), getBlockedUsers(), unblockUser(targetId).",
+      "files": [
+        "frontend/src/components/ReportModal.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "invite-links@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-15"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-the-recharge-page-with-coin-pack-options-100-coins-0-99-500-coins-3-99-1000-coins-7-99-5000-coins-29-99-each-pack-shows-a-qr-code-image-and-upi-id-for-payment-instruction-on-clicking-a-pack-show-a-payment-confirmation-modal-with-instructions-backend-rechargecoins-userid-packid-which-credits-the-coin-balance-and-records-the-transaction",
+      "featureTitle": "Build the Recharge Page with coin pack options: 100 coins ($0.99), 500 coins ($3.99), 1000 coins ($7.99), 5000 coins ($29.99). Each pack shows a QR code image and UPI ID for payment instruction. On clicking a pack, show a payment confirmation modal with instructions. Backend: rechargeCoins(userId, packId) which credits the coin balance and records the transaction.",
+      "files": [
+        "frontend/src/pages/RechargePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "invite-links@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-18"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-settings-page-with-the-following-actions-logout-all-devices-invalidates-all-session-tokens-in-backend-via-logoutalldevices-clear-cache-clears-localstorage-and-indexeddb-shows-success-toast-delete-account-shows-confirmation-dialog-with-password-re-entry-then-calls-deleteaccount-in-backend-which-purges-all-user-data-irreversibly",
+      "featureTitle": "Build a Settings page with the following actions: Logout All Devices (invalidates all session tokens in backend via logoutAllDevices()), Clear Cache (clears localStorage and IndexedDB, shows success toast), Delete Account (shows confirmation dialog with password re-entry, then calls deleteAccount() in backend which purges all user data irreversibly).",
+      "files": [
+        "frontend/src/pages/SettingsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "invite-links@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-19"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-and-implement-a-cohesive-dark-mode-visual-theme-for-the-entire-app-deep-charcoal-black-backgrounds-0d0d0d-1a1a2e-vivid-magenta-to-orange-gradient-accents-for-ctas-and-badges-glass-morphism-cards-with-subtle-neon-borders-bold-rounded-sans-serif-typography-and-smooth-micro-animations-on-interactive-elements-the-theme-should-feel-premium-energetic-and-appropriate-for-a-live-social-entertainment-platform",
+      "featureTitle": "Design and implement a cohesive dark-mode visual theme for the entire app: deep charcoal/black backgrounds (#0D0D0D, #1A1A2E), vivid magenta-to-orange gradient accents for CTAs and badges, glass-morphism cards with subtle neon borders, bold rounded sans-serif typography, and smooth micro-animations on interactive elements. The theme should feel premium, energetic, and appropriate for a live social/entertainment platform.",
+      "files": [
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "invite-links@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-20"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-generate-and-use-a-custom-app-logo-and-hero-background-asset-a-neon-glowing-video-camera-icon-with-a-speech-bubble-overlay-for-the-logo-and-an-abstract-dark-mesh-particle-background-for-the-home-and-splash-screens",
+      "featureTitle": "Generate and use a custom app logo and hero background asset: a neon-glowing video camera icon with a speech bubble overlay for the logo, and an abstract dark mesh/particle background for the home and splash screens.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/SplashScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "invite-links@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-21"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

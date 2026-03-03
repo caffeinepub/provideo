@@ -1,0 +1,701 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "ProVideo — Frontend Implementation (Live Video Chat App)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Implement Internet Identity and Guest Login UI with profile storage integration",
+      "acceptanceCriteria": [
+        "User can log in via Internet Identity or continue as Guest.",
+        "Guest accounts are created with a temporary principal and zero balance.",
+        "Profile fields (name, gender, bio, up to 5 photo URLs) are stored and retrievable from the backend.",
+        "Backend returns the full user record on getMyProfile() call."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/LoginScreen.tsx",
+          "operation": "create",
+          "description": "Create login screen with Internet Identity login button and Guest Login button. Use the authorization component's useInternetIdentity hook for authentication. Display the app logo (frontend/public/assets/generated/app-logo.dim_256x256.png) at the top. On successful login, check if user profile exists using getCallerUserProfile(); if null, navigate to onboarding flow."
+        },
+        {
+          "path": "frontend/src/hooks/useGetCallerUserProfile.ts",
+          "operation": "create",
+          "description": "Create React Query hook wrapping actor.getCallerUserProfile() that returns UserView | null. Implement proper loading state handling to prevent profile setup modal flash as documented in authorization component usage. Include dependency on actor availability."
+        },
+        {
+          "path": "frontend/src/hooks/useCreateUser.ts",
+          "operation": "create",
+          "description": "Create mutation hook wrapping actor.createUser(displayName, gender) for initial user creation during Guest Login flow. Invalidate 'currentUserProfile' query on success."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Build onboarding flow with permissions, tutorial carousel, and profile setup",
+      "acceptanceCriteria": [
+        "Permissions screen shows before tutorial and calls navigator.mediaDevices and navigator.geolocation to trigger browser prompts.",
+        "Tutorial carousel has 4 slides with icons, titles, and short descriptions, and a Skip button.",
+        "Profile setup form validates name (required), gender (required), and allows up to 5 image file selections.",
+        "Onboarding is skipped on subsequent logins once profile is marked complete."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/OnboardingFlow.tsx",
+          "operation": "create",
+          "description": "Create multi-step onboarding wizard component with three steps: PermissionsRequest, TutorialCarousel, ProfileSetupForm. Track current step in local state. Show only when user is authenticated and getCallerUserProfile() returns null. Use authorization component patterns for profile checking."
+        },
+        {
+          "path": "frontend/src/components/PermissionsRequest.tsx",
+          "operation": "create",
+          "description": "Create permissions request screen explaining Camera, Microphone, and Location needs. Include visual icons and descriptions for each permission. On 'Grant Permissions' button click, call navigator.mediaDevices.getUserMedia({video: true, audio: true}) and navigator.geolocation.getCurrentPosition() to trigger browser permission prompts. Handle errors gracefully and show retry option."
+        },
+        {
+          "path": "frontend/src/components/TutorialCarousel.tsx",
+          "operation": "create",
+          "description": "Create a 4-slide carousel component explaining: (1) How to match randomly, (2) Making video calls, (3) Earning coins, (4) Staying safe. Each slide has an icon, title, and short description. Include Skip button and Next/Done navigation. Use swipe gestures or arrow buttons for navigation."
+        },
+        {
+          "path": "frontend/src/components/ProfileSetupForm.tsx",
+          "operation": "create",
+          "description": "Create profile setup form with fields: displayName (text input, required), gender (radio group: Male/Female/Other, required), bio (textarea, optional), profilePhotos (file upload supporting up to 5 images). Use blob-storage component's ExternalBlob.fromBytes() for image uploads with progress tracking. Verify the component's usage instructions before implementing. On submit, call saveCallerUserProfile() and invalidate profile query."
+        },
+        {
+          "path": "frontend/src/hooks/useSaveCallerUserProfile.ts",
+          "operation": "create",
+          "description": "Create mutation hook wrapping actor.saveCallerUserProfile(displayName, gender, bio, profilePhotos). Convert uploaded image files to ExternalBlob URLs before submitting. Invalidate 'currentUserProfile' query on success."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Create Home screen with animated Start button, radar scanning effect, and match queue integration",
+      "acceptanceCriteria": [
+        "Start button is prominently centered with a ripple/radar animation playing while searching.",
+        "Pressing Start adds the user to a matchmaking queue in the backend; a second user pressing Start causes both to be matched.",
+        "Matched state navigates the user to the Video Call screen.",
+        "Coin balance is visible on the Home screen."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Create Home page with large centered Start button displaying radar/scanning pulse animation (CSS keyframe animation with expanding rings). Show current user's coin balance from getCallerUserProfile().coinBalance below the button. Display gender indicator badge. Use hero background image (frontend/public/assets/generated/hero-bg.dim_1440x900.png) as full-bleed background. When searching, show animated radar pulse; on match, navigate to /call route."
+        },
+        {
+          "path": "frontend/src/hooks/useJoinMatchQueue.ts",
+          "operation": "create",
+          "description": "Create mutation hook wrapping actor.joinMatchQueue(). On successful queue join, start polling (every 2 seconds) to simulate match detection (since WebSocket is unavailable). When matched, navigate to /call. Handle errors if user has insufficient balance."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add global @keyframes animation for radar pulse effect: expanding concentric circles with opacity fade-out. Define reusable animation classes for ripple/scanning effects used on the Start button."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Build Discovery Feed with vertical scroll, video posts, and like/comment UI",
+      "acceptanceCriteria": [
+        "Feed loads paginated posts (10 per page) from the backend.",
+        "Posts display media (video autoplay muted or image), author info, like count, and comment count.",
+        "Tapping the like button calls likePost and updates count optimistically.",
+        "Users can create a post by uploading a media URL and optional caption."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/DiscoveryFeedPage.tsx",
+          "operation": "create",
+          "description": "Create Discovery Feed page displaying a vertical scrollable list of posts (Instagram Reels style). Use infinite scroll pattern loading 10 posts per page via getMostLikedPosts(). Each post card shows video/image, author avatar, username, VIP badge (frontend/public/assets/generated/vip-crown.dim_64x64.png if isVIP), like button, like count, and comment count. Include floating '+' button for creating new post."
+        },
+        {
+          "path": "frontend/src/components/PostCard.tsx",
+          "operation": "create",
+          "description": "Create PostCard component rendering a single post. Display media using blob-storage ExternalBlob.getDirectURL() for video or image. Verify the component's usage instructions before implementing. Show author info, VIP crown badge if applicable, like button with count, and comment count. Implement optimistic like update. Videos autoplay muted on scroll into view."
+        },
+        {
+          "path": "frontend/src/components/CreatePostModal.tsx",
+          "operation": "create",
+          "description": "Create modal for post creation with video/photo file upload (using blob-storage ExternalBlob.fromBytes with progress tracking) and optional caption text field. Verify the component's usage instructions before implementing. On submit, call createVideoPost() and refetch feed."
+        },
+        {
+          "path": "frontend/src/hooks/useGetMostLikedPosts.ts",
+          "operation": "create",
+          "description": "Create infinite query hook wrapping actor.getMostLikedPosts(). Return posts with ExternalBlob instances for media, metadata, like count, and author Principal. Enable pagination for vertical scroll."
+        },
+        {
+          "path": "frontend/src/hooks/useLikePost.ts",
+          "operation": "create",
+          "description": "Create mutation hook wrapping actor.likePost(postId). Implement optimistic UI update incrementing like count locally before backend confirmation. Rollback on error."
+        },
+        {
+          "path": "frontend/src/hooks/useCreateVideoPost.ts",
+          "operation": "create",
+          "description": "Create mutation hook wrapping actor.createVideoPost(metadata, video). Convert uploaded file to ExternalBlob before submission. Invalidate posts query on success."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Build Top Users leaderboard page with Daily/Weekly/Monthly tabs",
+      "acceptanceCriteria": [
+        "Three tabs switch leaderboard data without full page reload.",
+        "Top 3 users are visually highlighted (gold/silver/bronze styling).",
+        "Backend getLeaderboard returns sorted list with rank, userId, name, avatar, diamondCount.",
+        "VIP badge icon appears next to VIP users."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/LeaderboardPage.tsx",
+          "operation": "create",
+          "description": "Create leaderboard page with three tabs: Daily, Weekly, Monthly. Switch tabs without page reload by changing query parameter. Display ranked list of top 50 users showing rank number, avatar, name, VIP badge (frontend/public/assets/generated/vip-crown.dim_64x64.png), and diamond count. Apply gold/silver/bronze gradient styling to top 3 ranks."
+        },
+        {
+          "path": "frontend/src/components/LeaderboardRow.tsx",
+          "operation": "create",
+          "description": "Create row component for leaderboard entries. Show rank badge with special styling for top 3 (gold, silver, bronze gradient backgrounds). Display user avatar, displayName, VIP crown if isVIP, and diamondBalance. Apply glassmorphism card style."
+        },
+        {
+          "path": "frontend/src/hooks/useGetLeaderboard.ts",
+          "operation": "create",
+          "description": "Create query hook for fetching leaderboard data by period ('daily'|'weekly'|'monthly'). Note: Backend may need this capability exposed; assume it will return Array<UserView> sorted by diamondBalance. Use existing getUserProfile or similar queries as reference."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Implement Visitor List feature with VIP-gated access",
+      "acceptanceCriteria": [
+        "Viewing any profile records a visit entry in the backend.",
+        "Profile owner's Visitors tab shows visitor avatar, name, and time of visit.",
+        "Non-VIP users see the list blurred with an upgrade CTA.",
+        "VIP users see the full unblurred list."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ProfileVisitorsTab.tsx",
+          "operation": "create",
+          "description": "Create Visitors tab component for user profile page. Fetch visitor list from backend (assume getMyVisitors() capability). If current user is not VIP (check getCallerUserProfile().isVIP), show blurred visitor list with 'Upgrade to VIP' overlay. VIP users see full list with visitor avatar, name, and timestamp formatted as relative time."
+        },
+        {
+          "path": "frontend/src/hooks/useRecordProfileVisit.ts",
+          "operation": "create",
+          "description": "Create mutation hook for recording profile visits. Call when any user navigates to another user's profile page (recordProfileVisit(targetUserId)). Silently execute in background without blocking UI."
+        },
+        {
+          "path": "frontend/src/hooks/useGetMyVisitors.ts",
+          "operation": "create",
+          "description": "Create query hook fetching the current user's profile visitors. Assume backend exposes getMyVisitors() returning Array<{userId: Principal, timestamp: Time}>. Map to user details and format timestamps."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Build Video Call screen UI with controls, AR masks, Beauty+ mode, and screen blur",
+      "acceptanceCriteria": [
+        "Screen blur overlay covers both video feeds until both parties tap Accept.",
+        "Smart Timer calculates (coinBalance / 64) * 60 seconds and counts down visibly.",
+        "AR mask selector shows at least 4 mask options rendered as CSS/canvas overlays on the local video.",
+        "Beauty+ toggle applies a CSS filter (brightness, contrast, blur combination) simulating smoothing.",
+        "Text chat panel slides up from the bottom without covering the video feeds.",
+        "Virtual gift panel opens with at least 5 animated gift options."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/VideoCallPage.tsx",
+          "operation": "create",
+          "description": "Create Video Call screen with two video feed containers (local and remote). Display screen blur overlay on both feeds until both users press 'Accept' button. Show Smart Timer countdown at top (calculate as (coinBalance / 64) * 60 seconds, decrement every second). Include control bar at bottom with: Mute toggle, Camera flip, Flashlight toggle, Chat button (slides up panel), End call button, Beauty+ toggle, AR Mask selector, and Gift button."
+        },
+        {
+          "path": "frontend/src/components/ARMaskSelector.tsx",
+          "operation": "create",
+          "description": "Create AR mask selector panel showing 4 mask options: dog ears, crown, hearts, sunglasses. Each mask is rendered as a CSS/canvas overlay on the local video feed when selected. Use z-index layering to position masks over video element. Masks are purely cosmetic visual overlays (no actual AR tracking)."
+        },
+        {
+          "path": "frontend/src/components/BeautyModeToggle.tsx",
+          "operation": "create",
+          "description": "Create Beauty+ mode toggle button. When enabled, apply CSS filter to local video element combining brightness (1.1), contrast (0.9), and slight blur (0.5px) to simulate skin smoothing effect. Provide dropdown with 10+ preset filter combinations."
+        },
+        {
+          "path": "frontend/src/components/ChatPanel.tsx",
+          "operation": "create",
+          "description": "Create slide-up chat panel component that opens from bottom of call screen. Include message list and text input field. Messages are local-only during call (not persisted). Panel slides up without covering video feeds using CSS transform. Close button collapses panel."
+        },
+        {
+          "path": "frontend/src/components/VirtualGiftPanel.tsx",
+          "operation": "create",
+          "description": "Create virtual gift panel displaying at least 5 animated gift options using gift icons from frontend/public/assets/generated/gift-icons.dim_512x128.png. Each gift shows name, coin cost, and animated preview. On selection, deduct coins and show gift animation overlay on video feed."
+        },
+        {
+          "path": "frontend/src/hooks/useCallControls.ts",
+          "operation": "create",
+          "description": "Create hook managing call control states: muted (audio), cameraFlipped (front/back), flashlightOn, beautyModeOn, selectedARMask. Provide toggle functions for each control. Interface with MediaStream API for mute and camera flip."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Implement coin billing UI logic with auto-recharge prompt and balance checks",
+      "acceptanceCriteria": [
+        "Male users have 64 coins/minute deducted; female users are not charged.",
+        "Before a call starts, the backend checks if the male user has at least 64 coins; if not, block the call and show a recharge prompt.",
+        "During the call, when balance reaches zero the frontend shows an auto-recharge popup and the call ends after a 10-second grace period.",
+        "stopCallBilling returns the total coins deducted and call duration in seconds."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useCallBilling.ts",
+          "operation": "create",
+          "description": "Create hook managing call billing state. On call start, check current user's gender and coinBalance (from getCallerUserProfile()). If male and balance < 64, show recharge prompt modal and block call. During active call, poll coinBalance every 10 seconds. When balance drops to zero, show auto-recharge popup and trigger 10-second countdown before ending call. Female users bypass all billing checks."
+        },
+        {
+          "path": "frontend/src/components/RechargePromptModal.tsx",
+          "operation": "create",
+          "description": "Create recharge prompt modal shown when user has insufficient coins to start or continue a call. Display current balance, required coins, and 'Recharge Now' button navigating to /wallet/recharge. Include countdown timer during grace period showing seconds remaining before call ends."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Build Coin Wallet page with balances, transaction history, and action buttons",
+      "acceptanceCriteria": [
+        "Wallet page shows coin balance and diamond balance prominently.",
+        "Transaction history list shows type icon, description, amount (+ or -), and date.",
+        "Recharge button navigates to the Recharge page.",
+        "Backend getWallet() returns balances and last 20 transactions."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/WalletPage.tsx",
+          "operation": "create",
+          "description": "Create Wallet page displaying current coinBalance and diamondBalance prominently at top using data from getCallerUserProfile(). Show transaction history list below (last 20 entries) with type icon, description, amount with +/- prefix, and formatted date. Include 'Recharge' button navigating to /wallet/recharge and 'Convert Diamonds' button (placeholder for future functionality)."
+        },
+        {
+          "path": "frontend/src/components/TransactionHistoryList.tsx",
+          "operation": "create",
+          "description": "Create transaction history list component. Each row shows transaction type icon (earned: coin+, spent: coin-, recharged: wallet, converted: diamond), description text, amount with color-coded +/- sign, and relative timestamp. Fetch transaction data from backend (assume getTransactionHistory() capability)."
+        },
+        {
+          "path": "frontend/src/hooks/useGetTransactionHistory.ts",
+          "operation": "create",
+          "description": "Create query hook fetching user's transaction history. Assume backend exposes getTransactionHistory() returning Array<{type, amount, timestamp, description}>. Limit to last 20 entries."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Implement Daily Tasks system with progress tracking and coin rewards",
+      "acceptanceCriteria": [
+        "Daily Tasks page lists all tasks with progress indicators and coin reward.",
+        "Completed tasks are greyed out with a checkmark; uncompleted tasks show a Claim button.",
+        "Tasks reset daily; completing a task awards the stated coin amount.",
+        "Progress is persisted in the backend per user per day."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/DailyTasksPage.tsx",
+          "operation": "create",
+          "description": "Create Daily Tasks page listing 4 tasks: 'Watch 3 videos' (+20 coins), 'Complete 2 calls' (+30 coins), 'Post a story' (+15 coins), 'Invite a friend' (+50 coins). Each task card shows title, description, coin reward, progress bar, and status (completed with checkmark or Claim button). Fetch task data from backend (assume getDailyTasks() capability)."
+        },
+        {
+          "path": "frontend/src/components/TaskCard.tsx",
+          "operation": "create",
+          "description": "Create TaskCard component displaying individual task. Show task icon, title, description, coin reward badge, progress indicator (e.g., 2/3 videos watched), and action button. Completed tasks show greyed out style with checkmark. Active tasks show 'Claim' button calling completeTask mutation."
+        },
+        {
+          "path": "frontend/src/hooks/useGetDailyTasks.ts",
+          "operation": "create",
+          "description": "Create query hook fetching daily tasks status. Assume backend exposes getDailyTasks() returning Array<{taskId, title, progress, required, reward, completed}>. Poll every 30 seconds to update progress."
+        },
+        {
+          "path": "frontend/src/hooks/useCompleteTask.ts",
+          "operation": "create",
+          "description": "Create mutation hook wrapping completeTask(taskId). On success, invalidate daily tasks query and show success toast with coin reward amount. Update user's coinBalance query."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Build Lucky Wheel spinning feature with animation and prize handling",
+      "acceptanceCriteria": [
+        "Wheel visually spins with a smooth deceleration animation landing on the winning segment.",
+        "Users see a 'Free Spin' button if they haven't spun today, otherwise 'Spin for 20 coins'.",
+        "Win result is shown in a modal after the spin.",
+        "VIP trial prize grants 24-hour VIP status to the user in the backend."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/LuckyWheelPage.tsx",
+          "operation": "create",
+          "description": "Create Lucky Wheel page displaying spinning wheel graphic (frontend/public/assets/generated/lucky-wheel.dim_512x512.png) with 8 segments showing prizes: 10, 50, 100, 200 coins, VIP 1-day trial, 5, 30 coins, Try Again. Show 'Free Spin' button if eligible, else 'Spin for 20 coins'. On button click, trigger spin animation rotating wheel with CSS transform and easing for deceleration. After animation, show prize result modal."
+        },
+        {
+          "path": "frontend/src/components/SpinAnimation.tsx",
+          "operation": "create",
+          "description": "Create wheel spin animation component using CSS transform rotate with cubic-bezier easing. Calculate rotation degrees based on winning segment from backend. Animate wheel rotating multiple times (3-5 full rotations) before landing on prize segment. Duration: 3-4 seconds."
+        },
+        {
+          "path": "frontend/src/components/PrizeResultModal.tsx",
+          "operation": "create",
+          "description": "Create modal displaying spin result. Show prize icon/text, congratulations message, and coin/VIP reward details. For VIP trial prize, display expiry timestamp. Include 'Collect' button that closes modal and updates user balance."
+        },
+        {
+          "path": "frontend/src/hooks/useSpinWheel.ts",
+          "operation": "create",
+          "description": "Create mutation hook wrapping spinWheel() backend capability. On success, return prize details and update coinBalance or vipStatus accordingly. Handle insufficient balance error for paid spins."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Implement Referral System with unique codes and reward tracking",
+      "acceptanceCriteria": [
+        "Each user has a unique alphanumeric referral code visible on the Referral page.",
+        "Referral page shows total referrals, total coins earned, and a copy/share button for the referral link.",
+        "Applying a referral code during onboarding links the two accounts.",
+        "Referrer receives 100 coins when the referred user completes their first recharge."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ReferralPage.tsx",
+          "operation": "create",
+          "description": "Create Referral page displaying user's unique referral code prominently. Show referral statistics: total referrals count and total coins earned from referrals. Include 'Copy Link' button copying full referral URL to clipboard (e.g., https://app.com?ref=CODE). Show list of referred users with their status (pending or rewarded)."
+        },
+        {
+          "path": "frontend/src/components/ReferralCodeInput.tsx",
+          "operation": "create",
+          "description": "Create referral code input component used during onboarding (ProfileSetupForm). Allow user to optionally enter a referral code. Validate code format and call applyReferralCode() on submit. Auto-populate from URL parameter ?ref=CODE if present."
+        },
+        {
+          "path": "frontend/src/hooks/useGetReferralData.ts",
+          "operation": "create",
+          "description": "Create query hook fetching user's referral data. Assume backend exposes getReferralData() returning {code, totalReferrals, coinsEarned, referredUsers}. Display this data on ReferralPage."
+        },
+        {
+          "path": "frontend/src/hooks/useApplyReferralCode.ts",
+          "operation": "create",
+          "description": "Create mutation hook wrapping applyReferralCode(code). Called during profile setup if user enters a referral code. Link referrer to new user account in backend."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Build Friends & Social system with friend requests and follow functionality",
+      "acceptanceCriteria": [
+        "Post-call screen shows 'Add Friend' and 'Skip' buttons.",
+        "Friend List page shows all accepted friends with online status dot.",
+        "Follow button on user profiles toggles follow/unfollow state.",
+        "Backend correctly records friend relationships and follow relationships."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/PostCallActions.tsx",
+          "operation": "create",
+          "description": "Create post-call action modal shown after random match call ends. Display other user's profile card with avatar, name, and brief info. Include 'Add Friend' button calling sendFriendRequest() and 'Skip' button. On friend request sent, show confirmation message."
+        },
+        {
+          "path": "frontend/src/pages/FriendsListPage.tsx",
+          "operation": "create",
+          "description": "Create Friends List page displaying all accepted friends fetched via getFriendList(). Each friend card shows avatar, name, online status dot (green if online, grey if offline — polled every 30 seconds), and 'Message' button navigating to DM thread. Include tabs for 'Friends' and 'Requests' (pending friend requests)."
+        },
+        {
+          "path": "frontend/src/components/FollowButton.tsx",
+          "operation": "create",
+          "description": "Create reusable Follow/Unfollow toggle button component used on user profiles. Check current follow status and display appropriate button text. On click, call followUser() or unfollowUser() mutation. Update button state optimistically."
+        },
+        {
+          "path": "frontend/src/hooks/useSendFriendRequest.ts",
+          "operation": "create",
+          "description": "Create mutation hook wrapping sendFriendRequest(userId). On success, show success toast and update friend request state."
+        },
+        {
+          "path": "frontend/src/hooks/useGetFriendList.ts",
+          "operation": "create",
+          "description": "Create query hook wrapping getFriendList() returning Array<UserView>. Include online status for each friend (polled separately or included in response)."
+        },
+        {
+          "path": "frontend/src/hooks/useFollowUser.ts",
+          "operation": "create",
+          "description": "Create mutation hook wrapping followUser(userId) and unfollowUser(userId). Optimistically update follow state in UI. Invalidate following list query on success."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Build Private Messaging system with text, voice notes, and photo support",
+      "acceptanceCriteria": [
+        "Chat screen shows message bubbles with type-appropriate rendering (text, audio player, image).",
+        "Send bar has text input, voice note record button (using MediaRecorder API), and photo attach button.",
+        "Conversations list shows last message preview and unread count badge.",
+        "Backend paginates messages (20 per page) and stores all message types."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/MessagesPage.tsx",
+          "operation": "create",
+          "description": "Create Messages page listing all conversation threads with friends. Each conversation row shows friend avatar, name, last message preview (truncated), timestamp, and unread count badge. Clicking a row navigates to /messages/:friendId chat screen."
+        },
+        {
+          "path": "frontend/src/pages/ChatScreen.tsx",
+          "operation": "create",
+          "description": "Create chat screen for one-on-one messaging with a friend. Display paginated message history (20 per page, load more on scroll up) in bubbles. Render text messages, audio player for voice notes (using HTML5 audio element with playback controls), and image previews for photos (using blob-storage ExternalBlob.getDirectURL()). Verify the component's usage instructions before implementing. Include message send bar at bottom."
+        },
+        {
+          "path": "frontend/src/components/MessageBubble.tsx",
+          "operation": "create",
+          "description": "Create message bubble component rendering different message types. For text: show in bubble with timestamp. For voice notes: show audio player waveform with play button. For photos: show thumbnail image expandable on click. Align own messages right, friend's messages left."
+        },
+        {
+          "path": "frontend/src/components/MessageSendBar.tsx",
+          "operation": "create",
+          "description": "Create message send bar with text input, voice note record button, and photo attach button. Voice record button starts MediaRecorder API recording; on stop, upload audio blob as voice note. Photo attach opens file picker and uploads via blob-storage ExternalBlob. Verify the component's usage instructions before implementing. On send, call sendMessage() mutation."
+        },
+        {
+          "path": "frontend/src/hooks/useGetMessages.ts",
+          "operation": "create",
+          "description": "Create infinite query hook wrapping getMessages(friendId, page). Return paginated messages (20 per page) with type, content, timestamp, and sender. Poll every 5 seconds for new messages in active chat."
+        },
+        {
+          "path": "frontend/src/hooks/useSendMessage.ts",
+          "operation": "create",
+          "description": "Create mutation hook wrapping sendMessage(friendId, content, type). Support types: 'text', 'voice', 'photo'. For voice and photo, upload blob first using blob-storage, then send message with ExternalBlob URL. Optimistically add message to UI."
+        }
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "summary": "Implement Report & Block functionality with reason selection and management UI",
+      "acceptanceCriteria": [
+        "Report button is accessible from the call screen and user profile.",
+        "Report form submits to the backend with reason and stores it.",
+        "Blocking a user immediately prevents them from appearing in matches or DMs.",
+        "User can view and manage their block list in Privacy Settings."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ReportButton.tsx",
+          "operation": "create",
+          "description": "Create Report button component displayed in call screen header and user profile menu. On click, open ReportModal with target user's Principal ID passed as prop."
+        },
+        {
+          "path": "frontend/src/components/ReportModal.tsx",
+          "operation": "create",
+          "description": "Create report modal with reason selection dropdown (Nudity, Harassment, Spam, Fake Profile, Other) and optional description textarea. Include 'Report' button calling reportUser() mutation and 'Block User' checkbox option that also calls blockUser() if checked. Show confirmation message on success."
+        },
+        {
+          "path": "frontend/src/components/BlockedUsersList.tsx",
+          "operation": "create",
+          "description": "Create blocked users list component shown in Privacy Settings page. Fetch blocked users via getBlockedUsers(). Each row shows blocked user's avatar, name, and 'Unblock' button calling unblockUser() mutation. Show empty state if no blocked users."
+        },
+        {
+          "path": "frontend/src/hooks/useReportUser.ts",
+          "operation": "create",
+          "description": "Create mutation hook wrapping reportUser(targetId, reason, description). Show success toast on completion."
+        },
+        {
+          "path": "frontend/src/hooks/useBlockUser.ts",
+          "operation": "create",
+          "description": "Create mutation hook wrapping blockUser(targetId) and unblockUser(targetId). On block, remove user from friend suggestions and match queue locally. Invalidate relevant queries."
+        },
+        {
+          "path": "frontend/src/hooks/useGetBlockedUsers.ts",
+          "operation": "create",
+          "description": "Create query hook wrapping getBlockedUsers() returning Array<Principal>. Map to user details for display in BlockedUsersList."
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "summary": "Build Privacy Settings page with location, online status, and last seen toggles",
+      "acceptanceCriteria": [
+        "Privacy Settings page shows three toggle switches with clear labels.",
+        "Enabling 'Hide Online Status' causes the user's green dot to not appear to others.",
+        "Backend getUser() respects privacy flags and omits location/online status accordingly.",
+        "Settings are persisted and survive page refresh."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/PrivacySettingsPage.tsx",
+          "operation": "create",
+          "description": "Create Privacy Settings page with three toggle switches: 'Hide My Location', 'Hide Online Status', 'Hide Last Seen'. Fetch current settings from backend (assume getPrivacySettings() capability). On toggle change, call updatePrivacySettings() mutation. Include BlockedUsersList component below toggles for block management."
+        },
+        {
+          "path": "frontend/src/hooks/useGetPrivacySettings.ts",
+          "operation": "create",
+          "description": "Create query hook fetching user's privacy settings. Assume backend exposes getPrivacySettings() returning {hideLocation, hideOnlineStatus, hideLastSeen}."
+        },
+        {
+          "path": "frontend/src/hooks/useUpdatePrivacySettings.ts",
+          "operation": "create",
+          "description": "Create mutation hook wrapping updatePrivacySettings(settings). On success, invalidate privacy settings query and show confirmation toast."
+        }
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "summary": "Implement VIP Membership UI with badge display and exclusive feature access",
+      "acceptanceCriteria": [
+        "VIP badge (golden crown icon) appears on profile cards, leaderboard rows, and call screen.",
+        "Non-VIP users see interest filter as locked with 'VIP Only' tooltip.",
+        "VIP expiry is enforced: expired VIP users lose VIP privileges automatically.",
+        "Ad banners and promotional popups are hidden for VIP users (isVip flag drives this in frontend)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/VIPBadge.tsx",
+          "operation": "create",
+          "description": "Create VIP badge component displaying golden crown icon (frontend/public/assets/generated/vip-crown.dim_64x64.png). Show badge next to username on profile cards, leaderboard rows, feed posts, and call screen. Include tooltip showing VIP expiry date if applicable. Conditionally render based on user.isVIP flag."
+        },
+        {
+          "path": "frontend/src/components/VIPFeatureLock.tsx",
+          "operation": "create",
+          "description": "Create VIP feature lock overlay component used for gated features (interest filter, visitor list, etc.). Display lock icon with 'VIP Only' label and 'Upgrade' button navigating to VIP purchase page. Blur background content when non-VIP user attempts access."
+        },
+        {
+          "path": "frontend/src/hooks/useAdVisibility.ts",
+          "operation": "create",
+          "description": "Create hook determining ad visibility based on user's VIP status. Return boolean isAdVisible = !user.isVIP. Use this flag throughout app to conditionally render ad banners and promotional popups."
+        },
+        {
+          "path": "frontend/src/pages/VIPUpgradePage.tsx",
+          "operation": "create",
+          "description": "Create VIP upgrade/purchase page listing VIP benefits: exclusive filters, visitor list access, ad-free experience, priority matchmaking. Show pricing options (1 day trial, 1 month, 3 months, 1 year) with QR codes and payment instructions similar to coin recharge flow."
+        }
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "summary": "Build Recharge Page with coin packs, QR codes, and payment confirmation",
+      "acceptanceCriteria": [
+        "Recharge page shows 4 coin packs in a card grid with coin amount, price, and a 'Best Value' badge on the 5000 pack.",
+        "Selecting a pack opens a modal with a QR code image and UPI payment instructions.",
+        "A 'I Have Paid' confirmation button in the modal calls rechargeCoins on the backend and updates the wallet.",
+        "Transaction is recorded in the wallet history."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/RechargePage.tsx",
+          "operation": "create",
+          "description": "Create Recharge page displaying 4 coin pack cards in a grid: 100 coins ($0.99), 500 coins ($3.99), 1000 coins ($7.99), 5000 coins ($29.99 with 'Best Value' badge). Each card shows coin amount, price, and 'Buy Now' button. On card click, open PaymentInstructionsModal with pack details."
+        },
+        {
+          "path": "frontend/src/components/CoinPackCard.tsx",
+          "operation": "create",
+          "description": "Create coin pack card component showing coin amount with icon, USD price, and optional 'Best Value' badge. Use glassmorphism card style with gradient accent border. On click, trigger parent callback to open payment modal."
+        },
+        {
+          "path": "frontend/src/components/PaymentInstructionsModal.tsx",
+          "operation": "create",
+          "description": "Create payment instructions modal displaying: selected pack details (coins + price), placeholder QR code image, UPI payment instructions text, and 'I Have Paid' confirmation button. On confirm, call rechargeCoins() mutation and show success message. Include disclaimer about manual verification."
+        },
+        {
+          "path": "frontend/src/hooks/useRechargeCoins.ts",
+          "operation": "create",
+          "description": "Create mutation hook wrapping rechargeCoins(userId, packId). On success, invalidate coinBalance query and transaction history. Show success toast with new balance."
+        }
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "summary": "Build Settings page with logout, cache clearing, and account deletion actions",
+      "acceptanceCriteria": [
+        "'Logout All Devices' button triggers backend session invalidation and redirects to login.",
+        "'Clear Cache' button wipes localStorage/sessionStorage and shows a success toast.",
+        "'Delete Account' shows a two-step confirmation modal; confirmed deletion calls backend and logs out.",
+        "Backend deleteAccount() removes all user records, posts, messages, and transaction history."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/SettingsPage.tsx",
+          "operation": "create",
+          "description": "Create Settings page with sections: Account Actions (Logout All Devices, Clear Cache, Delete Account), Privacy Settings (link to PrivacySettingsPage), and App Info (version, terms, privacy policy links). Each action button shows appropriate warning text and confirmation flow."
+        },
+        {
+          "path": "frontend/src/components/LogoutAllDevicesButton.tsx",
+          "operation": "create",
+          "description": "Create 'Logout All Devices' button with confirmation dialog. On confirm, call logoutAllDevices() backend capability, clear local authentication state (using authorization component's clear() method), and redirect to login screen."
+        },
+        {
+          "path": "frontend/src/components/ClearCacheButton.tsx",
+          "operation": "create",
+          "description": "Create 'Clear Cache' button. On click, clear localStorage, sessionStorage, and IndexedDB. Show success toast: 'Cache cleared successfully'. Do not log out user."
+        },
+        {
+          "path": "frontend/src/components/DeleteAccountButton.tsx",
+          "operation": "create",
+          "description": "Create 'Delete Account' button opening two-step confirmation modal. First modal warns about permanent data loss; second modal requires user to type 'DELETE' to confirm. On final confirm, call deleteAccount() mutation, clear all local data, and redirect to login with account deletion confirmation message."
+        },
+        {
+          "path": "frontend/src/hooks/useDeleteAccount.ts",
+          "operation": "create",
+          "description": "Create mutation hook wrapping deleteAccount(). On success, clear authentication (authorization component's clear() method), clear React Query cache, and redirect to login screen."
+        }
+      ]
+    },
+    {
+      "id": "REQ-20",
+      "summary": "Design cohesive dark-mode theme with glassmorphism, gradients, and micro-animations",
+      "acceptanceCriteria": [
+        "Global Tailwind theme uses dark backgrounds with magenta/orange gradient accent tokens.",
+        "All primary action buttons use the gradient accent style.",
+        "Cards use a glassmorphism style (backdrop-blur, semi-transparent background, neon border).",
+        "Typography is consistent (one display font, one body font) throughout all screens.",
+        "Hover/tap interactions include scale or glow micro-animations."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with custom dark-mode colors: deep charcoal (#0D0D0D), dark navy (#1A1A2E) as background tones; magenta-to-orange gradient (#E94560 to #FF6F3C) as primary accent. Define glassmorphism utility classes: backdrop-blur-md, bg-white/10, border with neon gradient. Add custom fonts (e.g., 'Outfit' for display, 'Inter' for body). Define animation utilities for scale, glow, and fade effects."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Apply global dark-mode theme styles using Tailwind @apply directives. Set body background to dark gradient. Define reusable classes for glassmorphism cards (.glass-card), gradient buttons (.btn-gradient), and micro-animations (.hover-scale, .hover-glow). Import custom fonts from Google Fonts or local assets."
+        },
+        {
+          "path": "frontend/src/components/ui/button.tsx",
+          "operation": "modify",
+          "description": "Modify shadcn button component to use gradient accent styling for primary variant. Apply hover scale animation (scale-105) and glow effect (box-shadow with gradient colors). Ensure consistent rounded-full shape and bold font-weight."
+        },
+        {
+          "path": "frontend/src/components/ui/card.tsx",
+          "operation": "modify",
+          "description": "Modify shadcn card component to use glassmorphism style: backdrop-blur-md, semi-transparent background (bg-white/10 dark:bg-black/20), neon border gradient (border-2 border-gradient-to-r from-magenta to-orange), and subtle shadow. Apply consistent padding and rounded-xl corners."
+        }
+      ]
+    },
+    {
+      "id": "REQ-21",
+      "summary": "Integrate generated app logo and hero background images into UI",
+      "acceptanceCriteria": [
+        "Logo image is used in the splash screen, login screen header, and app navigation bar.",
+        "Hero background image is used as the full-bleed background on the Home screen.",
+        "Images are served from frontend/public/assets/generated as static assets."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/AppLogo.tsx",
+          "operation": "create",
+          "description": "Create AppLogo component rendering the neon-glowing video camera icon (frontend/public/assets/generated/app-logo.dim_256x256.png). Use as reusable component in splash screen, login header, and navigation bar. Support size variants (small, medium, large) via props."
+        },
+        {
+          "path": "frontend/src/pages/SplashScreen.tsx",
+          "operation": "create",
+          "description": "Create splash screen shown on initial app load. Display AppLogo centered with fade-in animation. After 2-second delay, navigate to login screen if not authenticated, or home screen if authenticated. Use dark background matching theme."
+        },
+        {
+          "path": "frontend/src/components/Navigation.tsx",
+          "operation": "create",
+          "description": "Create bottom navigation bar component with 5 tabs: Home, Discovery, Messages, Wallet, Profile. Display small AppLogo in top-left corner of navigation. Use glassmorphism styling. Highlight active tab with gradient accent. Navigate between pages using React Router."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire Navigation component into App layout. Define routes for all pages: /, /discovery, /messages, /wallet, /profile, /settings, /call, /leaderboard, /tasks, /lucky-wheel, /referral, /recharge. Wrap authenticated routes with authorization check. Show SplashScreen on initial load. Ensure OnboardingFlow is shown after first login if profile is null."
+        }
+      ]
+    }
+  ]
+}

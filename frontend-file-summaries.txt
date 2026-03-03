@@ -1,0 +1,11 @@
+{
+  "frontend/src/components/PermissionsRequest.tsx": "Onboarding permissions screen that requests camera, microphone, and location access from the browser. Fixed by moving the Shield import to the top-level import statement instead of a duplicate at the bottom.",
+  "frontend/src/components/ReportModal.tsx": "New slide-up modal component for reporting users with reason selection, optional description, and block user option. Displays from the video call screen or user profiles.",
+  "frontend/src/pages/MessagesPage.tsx": "New messages page showing conversation list with search, unread badges, and online status dots. Includes an inline chat screen with text messaging and simulated replies.",
+  "frontend/src/pages/ProfilePage.tsx": "New profile page displaying user avatar, name, bio, coin/diamond balances, and a menu of navigation actions. Supports inline profile editing and logout functionality.",
+  "frontend/src/pages/DailyTasksPage.tsx": "New daily tasks page listing 4 tasks (watch videos, make calls, post story, invite friend) with progress bars, coin rewards, and claim buttons. Tasks reset daily and track completion state locally.",
+  "frontend/src/pages/LuckyWheelPage.tsx": "New lucky wheel page with a canvas-drawn 8-segment spinning wheel, free daily spin mechanic, and a prize result modal. Prizes include coins and VIP trial with smooth CSS rotation animation.",
+  "frontend/src/pages/SettingsPage.tsx": "New settings page with privacy toggles (hide location, online status, last seen), account actions (logout all devices, clear cache, delete account), and a two-step delete confirmation modal.",
+  "frontend/src/pages/RechargePage.tsx": "New recharge page displaying 4 coin packs in a grid with Best Value/Popular badges. Selecting a pack opens a payment modal with QR code, UPI ID, and payment confirmation flow.",
+  "frontend/src/pages/FriendsListPage.tsx": "New friends list page with Friends and Requests tabs, search functionality, online status indicators, and VIP badges. Supports accepting/declining friend requests and navigating to chat or call."
+}

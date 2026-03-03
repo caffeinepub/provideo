@@ -1,0 +1,206 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-03-02T18:26:14.509Z",
+  "summary": "The diff implements a substantial portion of the ProVideo app including authentication, onboarding, home screen, discovery feed, leaderboard, friends list, daily tasks, lucky wheel, video call UI, wallet, recharge, settings, messaging, and the dark theme. However, several requirements are only partially implemented (frontend-only mocks without backend wiring) or missing entirely. Key gaps include: full backend implementations for billing, wallet transactions, privacy settings, VIP management, referral system, block/report backend wiring, and visitor list. Some pages appear as UI scaffolding without real backend integration.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Guest Login must create accounts with temporary principal and zero balance; isGuest field must be stored in backend.",
+      "reason": "The LoginScreen handleGuestLogin simply calls login() (Internet Identity), not a distinct guest flow. The backend User type lacks an isGuest field. No guest principal creation logic is present.",
+      "evidence": [
+        "frontend/src/pages/LoginScreen.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Visitor List feature: recordProfileVisit(targetUserId) and getMyVisitors() backend functions, with VIP gate on frontend.",
+      "reason": "No visitor list page, no recordProfileVisit or getMyVisitors backend functions found in the diff. The feature is not implemented.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "requirement": "Coin billing logic: startCallBilling(callId), stopCallBilling(callId) backend functions; 64 coins/min deduction for males; auto-recharge prompt when balance hits zero.",
+      "reason": "No startCallBilling or stopCallBilling backend functions are visible in the diff. The video call page exists as UI scaffolding only with no backend billing wiring.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "requirement": "Backend getWallet() returning balances and last 20 transactions; transaction log storage with type, amount, timestamp, description; Convert Diamonds button.",
+      "reason": "No getWallet() backend function or transaction log data structure is visible in the diff. The WalletPage is listed in MainLayout but its implementation is omitted from the diff.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "requirement": "Backend getDailyTasks() and completeTask(taskId) with daily reset at midnight UTC and per-user persistence.",
+      "reason": "DailyTasksPage uses local state with a simulated timeout instead of calling backend functions. No backend daily task functions are visible.",
+      "evidence": [
+        "frontend/src/pages/DailyTasksPage.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "requirement": "Backend spinWheel() that checks eligibility, deducts coins for extra spins, picks prize, records it, and grants VIP trial.",
+      "reason": "LuckyWheelPage uses Math.random() client-side with no backend spinWheel() call. No backend spinWheel function visible.",
+      "evidence": [
+        "frontend/src/pages/LuckyWheelPage.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "requirement": "Referral system: unique referral code per user in backend, applyReferralCode(code), triggerReferralReward(userId), Referral page.",
+      "reason": "No Referral page is present in MainLayout or pages directory shown. No applyReferralCode or triggerReferralReward backend functions visible. No referral code field in User type.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/components/MainLayout.tsx"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "requirement": "Post-call screen with Add Friend/Skip buttons; backend sendFriendRequest, acceptFriendRequest, getFriendList, followUser, unfollowUser, getFollowing.",
+      "reason": "FriendsListPage uses mock data only. No backend friend/follow functions visible in main.mo. Post-call Add Friend prompt not confirmed in VideoCallPage diff.",
+      "evidence": [
+        "frontend/src/pages/FriendsListPage.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "requirement": "Private messaging backend: sendMessage, getMessages, markRead; voice note MediaRecorder; conversations list with unread count.",
+      "reason": "MessagesPage is listed in MainLayout but its implementation is omitted from the diff. No backend messaging functions visible in main.mo.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "requirement": "Report and Block backend: reportUser, blockUser, getBlockedUsers, unblockUser; block prevents appearance in matches/DMs; block list in Privacy Settings.",
+      "reason": "ReportModal simulates the API call with a setTimeout rather than calling backend functions. No reportUser/blockUser backend functions visible.",
+      "evidence": [
+        "frontend/src/components/ReportModal.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "requirement": "Privacy Settings page with Hide Location, Hide Online Status, Hide Last Seen toggles; backend stores flags and respects them in queries.",
+      "reason": "No Privacy Settings page is visible in the diff. No privacy flag fields in backend User type. No backend privacy flag storage or enforcement visible.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "requirement": "VIP Membership: activateVIP(userId, durationDays), checkVIPStatus(userId) backend functions; VIP expiry enforcement with timestamp; interest filter locked for non-VIP; ad-free flag.",
+      "reason": "Backend User type has isVIP bool but no vipExpiresAt timestamp. No activateVIP or checkVIPStatus backend functions visible. VIP expiry enforcement not implemented.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "requirement": "Backend rechargeCoins(userId, packId) that credits coin balance and records transaction; transaction recorded in wallet history.",
+      "reason": "RechargePage is listed in MainLayout but its implementation is omitted from diff. No rechargeCoins backend function visible in main.mo.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "requirement": "Backend logoutAllDevices() session invalidation and deleteAccount() that purges all user data; Settings page with Clear Cache and Delete Account flows.",
+      "reason": "SettingsPage is listed in MainLayout but its implementation is omitted from the diff. No logoutAllDevices or deleteAccount backend functions visible.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-21",
+      "requirement": "Generated image assets (app-logo.dim_256x256.png, hero-bg.dim_1440x900.png, vip-crown.dim_64x64.png, lucky-wheel.dim_512x512.png, gift-icons.dim_512x128.png) served from frontend/public/assets/generated.",
+      "reason": "The frontend references these image paths but no image files are added in the diff. The actual image asset files are not present in the added files list.",
+      "evidence": [
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/LoginScreen.tsx",
+        "frontend/src/pages/LeaderboardPage.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Inline blob/media upload system using ExternalBlob.fromBytes() and ExternalBlob.getDirectURL() for profile photos and posts.",
+      "reason": "The build request does not specify a blob storage system or ExternalBlob API. This appears to be a platform-specific mixin (MixinStorage) not requested in the spec.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/components/ProfileSetupForm.tsx",
+        "frontend/src/pages/DiscoveryFeedPage.tsx"
+      ]
+    },
+    {
+      "description": "Role-based access control / authorization mixin system (MixinAuthorization, AccessControl, user/admin roles) integrated into the backend.",
+      "reason": "The build request does not mention a role-based access control system or admin roles. This is an extra architectural layer not specified.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useActor.ts"
+      ]
+    },
+    {
+      "description": "Invite links module (InviteLinksModule) imported and initialized in the backend actor.",
+      "reason": "The build request specifies a referral code system (REQ-12) but not a separate invite-links module. This appears to be a pre-built platform module added beyond the spec.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "caffeineAdminToken URL parameter used to initialize access control with admin privileges.",
+      "reason": "No admin token or caffeineAdminToken mechanism is mentioned anywhere in the build request.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/MainLayout.tsx",
+    "frontend/src/components/OnboardingFlow.tsx",
+    "frontend/src/components/PermissionsRequest.tsx",
+    "frontend/src/components/ProfileSetupForm.tsx",
+    "frontend/src/components/ReportModal.tsx",
+    "frontend/src/components/TutorialCarousel.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/DailyTasksPage.tsx",
+    "frontend/src/pages/DiscoveryFeedPage.tsx",
+    "frontend/src/pages/FriendsListPage.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/LeaderboardPage.tsx",
+    "frontend/src/pages/LoginScreen.tsx",
+    "frontend/src/pages/LuckyWheelPage.tsx",
+    "frontend/src/pages/MessagesPage.tsx",
+    "frontend/src/pages/ProfilePage.tsx",
+    "frontend/src/pages/RechargePage.tsx",
+    "frontend/src/pages/SettingsPage.tsx",
+    "frontend/src/pages/SplashScreen.tsx",
+    "frontend/src/pages/VideoCallPage.tsx",
+    "frontend/src/pages/WalletPage.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

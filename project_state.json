@@ -1,0 +1,244 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "ProVideo is a premium live video chat app (APK/WebView ready) with Firebase backend. Features include multi-method auth, discovery feed, advanced video calls with beauty filters and AR masks, a coin economy (64 coins/min billing, females free/males paid), social features, VIP membership, and safety tools.",
+  "architectural_notes": [
+    "Firebase Realtime Database for user data, online status, and signaling",
+    "Female users free; male users pay coins — 64 coins per minute billing",
+    "APK/WebView ready single-file HTML app structure",
+    "UPI payment via QR code (8481020634-4@ybl) for coin recharge"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Neon-glowing video camera icon with a magenta-orange gradient glow and a small speech bubble overlay, on a transparent background (app-logo.dim_256x256.png)\n- Abstract dark mesh particle field background with deep navy-black base and subtle magenta and orange glowing particle nodes (hero-bg.dim_1440x900.png)\n- Golden crown icon with sparkle highlights on transparent background for VIP badge (vip-crown.dim_64x64.png)\n- Spinning lucky wheel illustration with 8 colorful segments and a center pin, flat style on transparent background (lucky-wheel.dim_512x512.png)\n- Virtual gift icon set: rose, rocket, sports car, diamond ring, and crown — each colorful flat 3D-style icon on transparent background (gift-icons.dim_512x128.png)",
+  "existing_features": [
+    {
+      "id": "feature-build-an-onboarding-flow-shown-once-after-first-login-1-a-permissions-request-screen-that-explains-camera-microphone-and-location-access-and-prompts-the-browser-permissions-api-2-a-4-slide-welcome-tutorial-carousel-explaining-how-to-match-call-earn-coins-and-stay-safe-3-a-profile-setup-form-capturing-name-gender-male-female-other-bio-and-up-to-5-profile-photo-uploads",
+      "title": "Build an onboarding flow shown once after first login: (1) a permissions request screen that explains Camera, Microphone, and Location access and prompts the browser permissions API; (2) a 4-slide welcome tutorial carousel explaining how to match, call, earn coins, and stay safe; (3) a profile setup form capturing name, gender (Male/Female/Other), bio, and up to 5 profile photo uploads.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-home-screen-with-a-large-centered-start-button-that-triggers-an-animated-radar-scanning-pulse-effect-css-or-three-js-canvas-below-the-button-show-the-user-s-current-coin-balance-and-a-gender-indicator-implement-a-mock-random-match-queue-in-the-backend-matchmaking-pool-that-pairs-two-waiting-users",
+      "title": "Create a Home screen with a large centered 'Start' button that triggers an animated radar/scanning pulse effect (CSS or Three.js canvas). Below the button show the user's current coin balance and a gender indicator. Implement a mock random-match queue in the backend (matchmaking pool) that pairs two waiting users.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-discovery-feed-page-displaying-user-posted-short-video-clips-and-photo-posts-in-a-vertical-scroll-instagram-reels-stories-style-each-post-shows-the-author-avatar-username-vip-badge-if-applicable-a-like-button-and-a-comment-count-implement-backend-functions-createpost-mediaurl-mediatype-caption-getposts-page-likepost-postid",
+      "title": "Build a Discovery Feed page displaying user-posted short video clips and photo posts in a vertical scroll (Instagram Reels/Stories style). Each post shows the author avatar, username, VIP badge if applicable, a like button, and a comment count. Implement backend functions: createPost(mediaUrl, mediaType, caption), getPosts(page), likePost(postId).",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-top-users-leaderboard-page-showing-the-most-popular-users-ranked-by-total-diamonds-earned-provide-three-tabs-daily-weekly-monthly-each-row-shows-rank-number-user-avatar-name-vip-badge-and-diamond-count-backend-must-expose-getleaderboard-period-daily-weekly-monthly-returning-top-50-users",
+      "title": "Build a Top Users leaderboard page showing the most popular users ranked by total diamonds earned. Provide three tabs: Daily, Weekly, Monthly. Each row shows rank number, user avatar, name, VIP badge, and diamond count. Backend must expose getLeaderboard(period: 'daily'|'weekly'|'monthly') returning top 50 users.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-video-call-screen-ui-with-the-following-controls-mute-toggle-camera-flip-flashlight-toggle-text-chat-panel-slide-up-end-call-button-beauty-mode-toggle-ar-mask-selector-dog-ears-crown-hearts-sunglasses-rendered-via-css-overlays-or-canvas-and-a-virtual-gift-panel-show-a-screen-blur-overlay-on-both-sides-until-both-users-press-accept-display-a-smart-timer-countdown-showing-remaining-call-time-calculated-as-coinbalance-64-minutes-decrementing-in-real-time",
+      "title": "Build the Video Call screen UI with the following controls: Mute toggle, Camera flip, Flashlight toggle, Text chat panel (slide-up), End call button, Beauty+ mode toggle, AR Mask selector (dog ears, crown, hearts, sunglasses — rendered via CSS overlays or canvas), and a virtual gift panel. Show a Screen Blur overlay on both sides until both users press 'Accept'. Display a Smart Timer countdown showing remaining call time calculated as (coinBalance / 64) minutes, decrementing in real time.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-coin-wallet-page-showing-current-coin-balance-current-diamond-balance-transaction-history-last-20-entries-a-recharge-button-and-a-convert-diamonds-button-backend-must-store-transaction-logs-with-type-earned-spent-recharged-converted-amount-timestamp-and-description",
+      "title": "Build the Coin Wallet page showing: current coin balance, current diamond balance, transaction history (last 20 entries), a Recharge button, and a Convert Diamonds button. Backend must store transaction logs with type (earned, spent, recharged, converted), amount, timestamp, and description.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-daily-tasks-system-tasks-include-watch-3-videos-20-coins-complete-2-calls-30-coins-post-a-story-15-coins-invite-a-friend-50-coins-backend-tracks-daily-task-completion-per-user-and-resets-at-midnight-utc-expose-getdailytasks-completetask-taskid-which-awards-coins-if-not-already-completed-today",
+      "title": "Implement a Daily Tasks system. Tasks include: 'Watch 3 videos' (+20 coins), 'Complete 2 calls' (+30 coins), 'Post a story' (+15 coins), 'Invite a friend' (+50 coins). Backend tracks daily task completion per user and resets at midnight UTC. Expose getDailyTasks(), completeTask(taskId) which awards coins if not already completed today.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-lucky-wheel-feature-a-spinning-wheel-with-8-segments-prizes-10-coins-50-coins-100-coins-200-coins-vip-1-day-trial-5-coins-30-coins-try-again-users-get-one-free-spin-per-day-extra-spins-cost-20-coins-each-animate-the-wheel-spin-with-three-js-or-css-transform-rotation-backend-spinwheel-checks-eligibility-deducts-coins-if-extra-spin-picks-a-prize-records-it-and-returns-the-result",
+      "title": "Build a Lucky Wheel feature: a spinning wheel with 8 segments (prizes: 10 coins, 50 coins, 100 coins, 200 coins, VIP 1-day trial, 5 coins, 30 coins, Try Again). Users get one free spin per day. Extra spins cost 20 coins each. Animate the wheel spin with Three.js or CSS transform rotation. Backend: spinWheel() checks eligibility, deducts coins if extra spin, picks a prize, records it, and returns the result.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-friends-social-system-after-a-random-match-call-ends-both-users-are-prompted-to-add-each-other-as-friends-implement-follow-unfollow-for-discovery-feed-creators-backend-sendfriendrequest-userid-acceptfriendrequest-requestid-getfriendlist-followuser-userid-unfollowuser-userid-getfollowing",
+      "title": "Build a Friends & Social system: after a random match call ends, both users are prompted to add each other as friends. Implement Follow/Unfollow for discovery feed creators. Backend: sendFriendRequest(userId), acceptFriendRequest(requestId), getFriendList(), followUser(userId), unfollowUser(userId), getFollowing().",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-private-messaging-system-for-friends-each-conversation-thread-supports-text-messages-voice-note-uploads-stored-as-audio-urls-and-private-photo-sharing-implement-backend-sendmessage-friendid-content-type-text-voice-photo-getmessages-friendid-page-markread-conversationid-messages-are-stored-per-conversation-ordered-by-timestamp",
+      "title": "Build a Private Messaging system for friends. Each conversation thread supports text messages, voice note uploads (stored as audio URLs), and private photo sharing. Implement backend: sendMessage(friendId, content, type: 'text'|'voice'|'photo'), getMessages(friendId, page), markRead(conversationId). Messages are stored per conversation ordered by timestamp.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-report-block-functionality-during-or-after-any-call-or-on-any-user-profile-show-a-report-button-report-form-collects-reason-nudity-harassment-spam-fake-profile-other-and-optional-description-block-instantly-removes-the-user-from-matches-and-friend-suggestions-backend-reportuser-targetid-reason-description-blockuser-targetid-getblockedusers-unblockuser-targetid",
+      "title": "Implement Report & Block functionality. During or after any call or on any user profile, show a Report button. Report form collects reason (nudity, harassment, spam, fake profile, other) and optional description. Block instantly removes the user from matches and friend suggestions. Backend: reportUser(targetId, reason, description), blockUser(targetId), getBlockedUsers(), unblockUser(targetId).",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-recharge-page-with-coin-pack-options-100-coins-0-99-500-coins-3-99-1000-coins-7-99-5000-coins-29-99-each-pack-shows-a-qr-code-image-and-upi-id-for-payment-instruction-on-clicking-a-pack-show-a-payment-confirmation-modal-with-instructions-backend-rechargecoins-userid-packid-which-credits-the-coin-balance-and-records-the-transaction",
+      "title": "Build the Recharge Page with coin pack options: 100 coins ($0.99), 500 coins ($3.99), 1000 coins ($7.99), 5000 coins ($29.99). Each pack shows a QR code image and UPI ID for payment instruction. On clicking a pack, show a payment confirmation modal with instructions. Backend: rechargeCoins(userId, packId) which credits the coin balance and records the transaction.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-settings-page-with-the-following-actions-logout-all-devices-invalidates-all-session-tokens-in-backend-via-logoutalldevices-clear-cache-clears-localstorage-and-indexeddb-shows-success-toast-delete-account-shows-confirmation-dialog-with-password-re-entry-then-calls-deleteaccount-in-backend-which-purges-all-user-data-irreversibly",
+      "title": "Build a Settings page with the following actions: Logout All Devices (invalidates all session tokens in backend via logoutAllDevices()), Clear Cache (clears localStorage and IndexedDB, shows success toast), Delete Account (shows confirmation dialog with password re-entry, then calls deleteAccount() in backend which purges all user data irreversibly).",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-and-implement-a-cohesive-dark-mode-visual-theme-for-the-entire-app-deep-charcoal-black-backgrounds-0d0d0d-1a1a2e-vivid-magenta-to-orange-gradient-accents-for-ctas-and-badges-glass-morphism-cards-with-subtle-neon-borders-bold-rounded-sans-serif-typography-and-smooth-micro-animations-on-interactive-elements-the-theme-should-feel-premium-energetic-and-appropriate-for-a-live-social-entertainment-platform",
+      "title": "Design and implement a cohesive dark-mode visual theme for the entire app: deep charcoal/black backgrounds (#0D0D0D, #1A1A2E), vivid magenta-to-orange gradient accents for CTAs and badges, glass-morphism cards with subtle neon borders, bold rounded sans-serif typography, and smooth micro-animations on interactive elements. The theme should feel premium, energetic, and appropriate for a live social/entertainment platform.",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-use-a-custom-app-logo-and-hero-background-asset-a-neon-glowing-video-camera-icon-with-a-speech-bubble-overlay-for-the-logo-and-an-abstract-dark-mesh-particle-background-for-the-home-and-splash-screens",
+      "title": "Generate and use a custom app logo and hero background asset: a neon-glowing video camera icon with a speech bubble overlay for the logo, and an abstract dark mesh/particle background for the home and splash screens.",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Multi-method login: Google, Facebook, Phone OTP, Guest",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Onboarding: camera/mic/location permissions, welcome tutorial slides, profile setup (name, gender, bio, multiple photos)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Home & Discovery: random match radar, discovery feed (short videos/photos), top users ranking, online green dot, visitor list (premium)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Advanced video call: gender/country/interest filters, HD video, beauty+ mode (10+ filters), AR masks, mute/flip/flashlight/text chat, virtual 3D gifts, screen blur, smart coin timer, auto-reconnect",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Coin & economy system: wallet (coins + diamonds), auto-balance check, daily tasks, referral system, lucky wheel",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Social & communication: friend list, private messaging (voice notes, photos), direct call by ID, follow/unfollow",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Security & safety: AI nudity detection, anti-screenshot, report/block, privacy settings",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "VIP membership: badge, exclusive filters, ad-free, premium support",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Recharge page: multiple coin packs with QR/UPI, logout all devices, clear cache, delete account",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Implement user authentication supporting Internet Identity (as the platform-native method), plus Guest Login. Store user records in the Motoko backend with fields: principalId, displayName, gender, bio, profilePhotos (array of URLs), isGuest, createdAt, vipStatus, coinBalance, diamondBalance.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Implement a Visitor List feature accessible from the user's own profile page. When any user views another user's profile, call recordProfileVisit(targetUserId) in the backend. The profile owner can view getMyVisitors() returning the list of visitors with timestamp. This feature is locked behind VIP — non-VIP users see a blurred list with an 'Upgrade to VIP' prompt.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-17",
+      "summary": "Implement the coin billing logic: Females get free calls (no coin deduction). Males are charged 64 coins per minute during an active call. Backend must expose: startCallBilling(callId), stopCallBilling(callId) which calculates duration and deducts coins from the male user's balance. If balance drops to zero, emit an auto-recharge prompt event and end the call.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-21",
+      "summary": "Implement a Referral System. Each user gets a unique referral code stored in the backend. When a new user registers using a referral code, the referrer earns 100 coins when the referred user makes their first recharge. Build a Referral page showing the user's code, a share link, count of referrals, and coins earned. Backend: applyReferralCode(code), triggerReferralReward(userId) called on first recharge.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-25",
+      "summary": "Build a Privacy Settings page with toggles: Hide My Location (prevents location data from being shown to others), Hide Online Status (green dot is hidden from others), Hide Last Seen. Backend stores these flags per user in their privacy settings record and respects them in all relevant queries.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-26",
+      "summary": "Implement VIP Membership. VIP status is stored per user with an expiry timestamp. VIP users display a golden crown badge on their profile and in leaderboards/feeds. VIP unlocks: exclusive call filters (interests filter), visitor list, ad-free flag, priority matchmaking. Backend: activateVIP(userId, durationDays), checkVIPStatus(userId) returning isVip and expiresAt.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "ProVideo",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

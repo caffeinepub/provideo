@@ -1,0 +1,437 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-03-02T18:26:14.516Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 21,
+    "implemented": 15,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Implement user authentication supporting Internet Identity (as the platform-native method), plus Guest Login. Store user records in the Motoko backend with fields: principalId, displayName, gender, bio, profilePhotos (array of URLs), isGuest, createdAt, vipStatus, coinBalance, diamondBalance.",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/components/LoginScreen.tsx",
+          "frontend/src/hooks/useGetCallerUserProfile.ts",
+          "frontend/src/hooks/useCreateUser.ts"
+        ],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-10",
+        "summary": "Implement a Daily Tasks system. Tasks include: 'Watch 3 videos' (+20 coins), 'Complete 2 calls' (+30 coins), 'Post a story' (+15 coins), 'Invite a friend' (+50 coins). Backend tracks daily task completion per user and resets at midnight UTC. Expose getDailyTasks(), completeTask(taskId) which awards coins if not already completed today.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/DailyTasksPage.tsx",
+          "frontend/src/components/TaskCard.tsx",
+          "frontend/src/hooks/useGetDailyTasks.ts",
+          "frontend/src/hooks/useCompleteTask.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/DailyTasksPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Build a Lucky Wheel feature: a spinning wheel with 8 segments (prizes: 10 coins, 50 coins, 100 coins, 200 coins, VIP 1-day trial, 5 coins, 30 coins, Try Again). Users get one free spin per day. Extra spins cost 20 coins each. Animate the wheel spin with Three.js or CSS transform rotation. Backend: spinWheel() checks eligibility, deducts coins if extra spin, picks a prize, records it, and returns the result.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/LuckyWheelPage.tsx",
+          "frontend/src/components/SpinAnimation.tsx",
+          "frontend/src/components/PrizeResultModal.tsx",
+          "frontend/src/hooks/useSpinWheel.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/LuckyWheelPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Implement a Referral System. Each user gets a unique referral code stored in the backend. When a new user registers using a referral code, the referrer earns 100 coins when the referred user makes their first recharge. Build a Referral page showing the user's code, a share link, count of referrals, and coins earned. Backend: applyReferralCode(code), triggerReferralReward(userId) called on first recharge.",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/pages/ReferralPage.tsx",
+          "frontend/src/components/ReferralCodeInput.tsx",
+          "frontend/src/hooks/useGetReferralData.ts",
+          "frontend/src/hooks/useApplyReferralCode.ts"
+        ],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-13",
+        "summary": "Build a Friends & Social system: after a random match call ends, both users are prompted to add each other as friends. Implement Follow/Unfollow for discovery feed creators. Backend: sendFriendRequest(userId), acceptFriendRequest(requestId), getFriendList(), followUser(userId), unfollowUser(userId), getFollowing().",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/PostCallActions.tsx",
+          "frontend/src/pages/FriendsListPage.tsx",
+          "frontend/src/components/FollowButton.tsx",
+          "frontend/src/hooks/useSendFriendRequest.ts",
+          "frontend/src/hooks/useGetFriendList.ts",
+          "frontend/src/hooks/useFollowUser.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/FriendsListPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-14",
+        "summary": "Build a Private Messaging system for friends. Each conversation thread supports text messages, voice note uploads (stored as audio URLs), and private photo sharing. Implement backend: sendMessage(friendId, content, type: 'text'|'voice'|'photo'), getMessages(friendId, page), markRead(conversationId). Messages are stored per conversation ordered by timestamp.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/MessagesPage.tsx",
+          "frontend/src/pages/ChatScreen.tsx",
+          "frontend/src/components/MessageBubble.tsx",
+          "frontend/src/components/MessageSendBar.tsx",
+          "frontend/src/hooks/useGetMessages.ts",
+          "frontend/src/hooks/useSendMessage.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/MessagesPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-15",
+        "summary": "Implement Report & Block functionality. During or after any call or on any user profile, show a Report button. Report form collects reason (nudity, harassment, spam, fake profile, other) and optional description. Block instantly removes the user from matches and friend suggestions. Backend: reportUser(targetId, reason, description), blockUser(targetId), getBlockedUsers(), unblockUser(targetId).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/ReportButton.tsx",
+          "frontend/src/components/ReportModal.tsx",
+          "frontend/src/components/BlockedUsersList.tsx",
+          "frontend/src/hooks/useReportUser.ts",
+          "frontend/src/hooks/useBlockUser.ts",
+          "frontend/src/hooks/useGetBlockedUsers.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/ReportModal.tsx"
+        ]
+      },
+      {
+        "id": "REQ-16",
+        "summary": "Build a Privacy Settings page with toggles: Hide My Location (prevents location data from being shown to others), Hide Online Status (green dot is hidden from others), Hide Last Seen. Backend stores these flags per user in their privacy settings record and respects them in all relevant queries.",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/pages/PrivacySettingsPage.tsx",
+          "frontend/src/hooks/useGetPrivacySettings.ts",
+          "frontend/src/hooks/useUpdatePrivacySettings.ts"
+        ],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-17",
+        "summary": "Implement VIP Membership. VIP status is stored per user with an expiry timestamp. VIP users display a golden crown badge on their profile and in leaderboards/feeds. VIP unlocks: exclusive call filters (interests filter), visitor list, ad-free flag, priority matchmaking. Backend: activateVIP(userId, durationDays), checkVIPStatus(userId) returning isVip and expiresAt.",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/components/VIPBadge.tsx",
+          "frontend/src/components/VIPFeatureLock.tsx",
+          "frontend/src/hooks/useAdVisibility.ts",
+          "frontend/src/pages/VIPUpgradePage.tsx"
+        ],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-18",
+        "summary": "Build the Recharge Page with coin pack options: 100 coins ($0.99), 500 coins ($3.99), 1000 coins ($7.99), 5000 coins ($29.99). Each pack shows a QR code image and UPI ID for payment instruction. On clicking a pack, show a payment confirmation modal with instructions. Backend: rechargeCoins(userId, packId) which credits the coin balance and records the transaction.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/RechargePage.tsx",
+          "frontend/src/components/CoinPackCard.tsx",
+          "frontend/src/components/PaymentInstructionsModal.tsx",
+          "frontend/src/hooks/useRechargeCoins.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/RechargePage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-19",
+        "summary": "Build a Settings page with the following actions: Logout All Devices (invalidates all session tokens in backend via logoutAllDevices()), Clear Cache (clears localStorage and IndexedDB, shows success toast), Delete Account (shows confirmation dialog with password re-entry, then calls deleteAccount() in backend which purges all user data irreversibly).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/SettingsPage.tsx",
+          "frontend/src/components/LogoutAllDevicesButton.tsx",
+          "frontend/src/components/ClearCacheButton.tsx",
+          "frontend/src/components/DeleteAccountButton.tsx",
+          "frontend/src/hooks/useDeleteAccount.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/SettingsPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Build an onboarding flow shown once after first login: (1) a permissions request screen that explains Camera, Microphone, and Location access and prompts the browser permissions API; (2) a 4-slide welcome tutorial carousel explaining how to match, call, earn coins, and stay safe; (3) a profile setup form capturing name, gender (Male/Female/Other), bio, and up to 5 profile photo uploads.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/OnboardingFlow.tsx",
+          "frontend/src/components/PermissionsRequest.tsx",
+          "frontend/src/components/TutorialCarousel.tsx",
+          "frontend/src/components/ProfileSetupForm.tsx",
+          "frontend/src/hooks/useSaveCallerUserProfile.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/OnboardingFlow.tsx",
+          "frontend/src/components/PermissionsRequest.tsx",
+          "frontend/src/components/TutorialCarousel.tsx",
+          "frontend/src/components/ProfileSetupForm.tsx"
+        ]
+      },
+      {
+        "id": "REQ-20",
+        "summary": "Design and implement a cohesive dark-mode visual theme for the entire app: deep charcoal/black backgrounds (#0D0D0D, #1A1A2E), vivid magenta-to-orange gradient accents for CTAs and badges, glass-morphism cards with subtle neon borders, bold rounded sans-serif typography, and smooth micro-animations on interactive elements. The theme should feel premium, energetic, and appropriate for a live social/entertainment platform.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/tailwind.config.js",
+          "frontend/src/index.css",
+          "frontend/src/components/ui/button.tsx",
+          "frontend/src/components/ui/card.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/tailwind.config.js",
+          "frontend/src/index.css"
+        ]
+      },
+      {
+        "id": "REQ-21",
+        "summary": "Generate and use a custom app logo and hero background asset: a neon-glowing video camera icon with a speech bubble overlay for the logo, and an abstract dark mesh/particle background for the home and splash screens.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/AppLogo.tsx",
+          "frontend/src/pages/SplashScreen.tsx",
+          "frontend/src/components/Navigation.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/SplashScreen.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Create a Home screen with a large centered 'Start' button that triggers an animated radar/scanning pulse effect (CSS or Three.js canvas). Below the button show the user's current coin balance and a gender indicator. Implement a mock random-match queue in the backend (matchmaking pool) that pairs two waiting users.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/hooks/useJoinMatchQueue.ts",
+          "frontend/src/index.css"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/index.css"
+        ]
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Build a Discovery Feed page displaying user-posted short video clips and photo posts in a vertical scroll (Instagram Reels/Stories style). Each post shows the author avatar, username, VIP badge if applicable, a like button, and a comment count. Implement backend functions: createPost(mediaUrl, mediaType, caption), getPosts(page), likePost(postId).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/DiscoveryFeedPage.tsx",
+          "frontend/src/components/PostCard.tsx",
+          "frontend/src/components/CreatePostModal.tsx",
+          "frontend/src/hooks/useGetMostLikedPosts.ts",
+          "frontend/src/hooks/useLikePost.ts",
+          "frontend/src/hooks/useCreateVideoPost.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/DiscoveryFeedPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Build a Top Users leaderboard page showing the most popular users ranked by total diamonds earned. Provide three tabs: Daily, Weekly, Monthly. Each row shows rank number, user avatar, name, VIP badge, and diamond count. Backend must expose getLeaderboard(period: 'daily'|'weekly'|'monthly') returning top 50 users.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/LeaderboardPage.tsx",
+          "frontend/src/components/LeaderboardRow.tsx",
+          "frontend/src/hooks/useGetLeaderboard.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/LeaderboardPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Implement a Visitor List feature accessible from the user's own profile page. When any user views another user's profile, call recordProfileVisit(targetUserId) in the backend. The profile owner can view getMyVisitors() returning the list of visitors with timestamp. This feature is locked behind VIP — non-VIP users see a blurred list with an 'Upgrade to VIP' prompt.",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/components/ProfileVisitorsTab.tsx",
+          "frontend/src/hooks/useRecordProfileVisit.ts",
+          "frontend/src/hooks/useGetMyVisitors.ts"
+        ],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Build the Video Call screen UI with the following controls: Mute toggle, Camera flip, Flashlight toggle, Text chat panel (slide-up), End call button, Beauty+ mode toggle, AR Mask selector (dog ears, crown, hearts, sunglasses — rendered via CSS overlays or canvas), and a virtual gift panel. Show a Screen Blur overlay on both sides until both users press 'Accept'. Display a Smart Timer countdown showing remaining call time calculated as (coinBalance / 64) minutes, decrementing in real time.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/VideoCallPage.tsx",
+          "frontend/src/components/ARMaskSelector.tsx",
+          "frontend/src/components/BeautyModeToggle.tsx",
+          "frontend/src/components/ChatPanel.tsx",
+          "frontend/src/components/VirtualGiftPanel.tsx",
+          "frontend/src/hooks/useCallControls.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/VideoCallPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-8",
+        "summary": "Implement the coin billing logic: Females get free calls (no coin deduction). Males are charged 64 coins per minute during an active call. Backend must expose: startCallBilling(callId), stopCallBilling(callId) which calculates duration and deducts coins from the male user's balance. If balance drops to zero, emit an auto-recharge prompt event and end the call.",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/hooks/useCallBilling.ts",
+          "frontend/src/components/RechargePromptModal.tsx"
+        ],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-9",
+        "summary": "Build the Coin Wallet page showing: current coin balance, current diamond balance, transaction history (last 20 entries), a Recharge button, and a Convert Diamonds button. Backend must store transaction logs with type (earned, spent, recharged, converted), amount, timestamp, and description.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/WalletPage.tsx",
+          "frontend/src/components/TransactionHistoryList.tsx",
+          "frontend/src/hooks/useGetTransactionHistory.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/WalletPage.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/authorization/MixinAuthorization.mo",
+    "backend/authorization/access-control.mo",
+    "backend/blob-storage/Mixin.mo",
+    "backend/blob-storage/Storage.mo",
+    "backend/invite-links/invite-links-module.mo",
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/Dockerfile",
+    "build-template/LICENSE",
+    "build-template/README.md",
+    "build-template/deploy.sh",
+    "build-template/icp.yaml",
+    "build-template/package.json",
+    "build-template/pnpm-lock.yaml",
+    "build-template/pnpm-workspace.yaml",
+    "build-template/scripts/prune-unused-images.js",
+    "build-template/scripts/resize-images.js",
+    "build-template/src/backend/canister.yaml",
+    "build-template/src/backend/system-idl/aaaaa-aa.did",
+    "build-template/src/frontend/canister.yaml",
+    "build-template/src/frontend/components.json",
+    "build-template/src/frontend/env.json",
+    "build-template/src/frontend/eslint-rules/no-bigint-in-query-keys.js",
+    "build-template/src/frontend/eslint-rules/require-internet-identity-provider.js",
+    "build-template/src/frontend/eslint.config.js",
+    "build-template/src/frontend/package.json",
+    "build-template/src/frontend/postcss.config.js",
+    "build-template/src/frontend/src/components/ui/accordion.tsx",
+    "build-template/src/frontend/src/components/ui/alert-dialog.tsx",
+    "build-template/src/frontend/src/components/ui/alert.tsx",
+    "build-template/src/frontend/src/components/ui/aspect-ratio.tsx",
+    "build-template/src/frontend/src/components/ui/avatar.tsx",
+    "build-template/src/frontend/src/components/ui/badge.tsx",
+    "build-template/src/frontend/src/components/ui/breadcrumb.tsx",
+    "build-template/src/frontend/src/components/ui/button.tsx",
+    "build-template/src/frontend/src/components/ui/calendar.tsx",
+    "build-template/src/frontend/src/components/ui/card.tsx",
+    "build-template/src/frontend/src/components/ui/carousel.tsx",
+    "build-template/src/frontend/src/components/ui/chart.tsx",
+    "build-template/src/frontend/src/components/ui/checkbox.tsx",
+    "build-template/src/frontend/src/components/ui/collapsible.tsx",
+    "build-template/src/frontend/src/components/ui/command.tsx",
+    "build-template/src/frontend/src/components/ui/context-menu.tsx",
+    "build-template/src/frontend/src/components/ui/dialog.tsx",
+    "build-template/src/frontend/src/components/ui/drawer.tsx",
+    "build-template/src/frontend/src/components/ui/dropdown-menu.tsx",
+    "build-template/src/frontend/src/components/ui/form.tsx",
+    "build-template/src/frontend/src/components/ui/hover-card.tsx",
+    "build-template/src/frontend/src/components/ui/input-otp.tsx",
+    "build-template/src/frontend/src/components/ui/input.tsx",
+    "build-template/src/frontend/src/components/ui/label.tsx",
+    "build-template/src/frontend/src/components/ui/menubar.tsx",
+    "build-template/src/frontend/src/components/ui/navigation-menu.tsx",
+    "build-template/src/frontend/src/components/ui/pagination.tsx",
+    "build-template/src/frontend/src/components/ui/popover.tsx",
+    "build-template/src/frontend/src/components/ui/progress.tsx",
+    "build-template/src/frontend/src/components/ui/radio-group.tsx",
+    "build-template/src/frontend/src/components/ui/resizable.tsx",
+    "build-template/src/frontend/src/components/ui/scroll-area.tsx",
+    "build-template/src/frontend/src/components/ui/select.tsx",
+    "build-template/src/frontend/src/components/ui/separator.tsx",
+    "build-template/src/frontend/src/components/ui/sheet.tsx",
+    "build-template/src/frontend/src/components/ui/sidebar.tsx",
+    "build-template/src/frontend/src/components/ui/skeleton.tsx",
+    "build-template/src/frontend/src/components/ui/slider.tsx",
+    "build-template/src/frontend/src/components/ui/sonner.tsx",
+    "build-template/src/frontend/src/components/ui/switch.tsx",
+    "build-template/src/frontend/src/components/ui/table.tsx",
+    "build-template/src/frontend/src/components/ui/tabs.tsx",
+    "build-template/src/frontend/src/components/ui/textarea.tsx",
+    "build-template/src/frontend/src/components/ui/toggle-group.tsx",
+    "build-template/src/frontend/src/components/ui/toggle.tsx",
+    "build-template/src/frontend/src/components/ui/tooltip.tsx",
+    "build-template/src/frontend/src/hooks/use-mobile.tsx",
+    "build-template/src/frontend/src/lib/utils.ts",
+    "build-template/src/frontend/tsconfig.json",
+    "build-template/src/frontend/vite.config.js",
+    "build-template/tsconfig.json",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/public/assets/generated/app-logo.dim_256x256.png",
+    "frontend/public/assets/generated/gift-icons.dim_512x128.png",
+    "frontend/public/assets/generated/hero-bg.dim_1440x900.png",
+    "frontend/public/assets/generated/lucky-wheel.dim_512x512.png",
+    "frontend/public/assets/generated/vip-crown.dim_64x64.png",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/MainLayout.tsx",
+    "frontend/src/components/OnboardingFlow.tsx",
+    "frontend/src/components/PermissionsRequest.tsx",
+    "frontend/src/components/ProfileSetupForm.tsx",
+    "frontend/src/components/ReportModal.tsx",
+    "frontend/src/components/TutorialCarousel.tsx",
+    "frontend/src/config.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/DailyTasksPage.tsx",
+    "frontend/src/pages/DiscoveryFeedPage.tsx",
+    "frontend/src/pages/FriendsListPage.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/LeaderboardPage.tsx",
+    "frontend/src/pages/LoginScreen.tsx",
+    "frontend/src/pages/LuckyWheelPage.tsx",
+    "frontend/src/pages/MessagesPage.tsx",
+    "frontend/src/pages/ProfilePage.tsx",
+    "frontend/src/pages/RechargePage.tsx",
+    "frontend/src/pages/SettingsPage.tsx",
+    "frontend/src/pages/SplashScreen.tsx",
+    "frontend/src/pages/VideoCallPage.tsx",
+    "frontend/src/pages/WalletPage.tsx",
+    "frontend/src/ui-summary.json",
+    "frontend/src/utils/StorageClient.ts",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

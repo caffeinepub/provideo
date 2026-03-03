@@ -1,0 +1,293 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+    /* Dark theme as default */
+    --background: 0.1 0 0;
+    --foreground: 0.97 0 0;
+    --card: 0.14 0.01 280;
+    --card-foreground: 0.97 0 0;
+    --popover: 0.16 0.01 280;
+    --popover-foreground: 0.97 0 0;
+    --primary: 0.65 0.28 340;
+    --primary-foreground: 0.97 0 0;
+    --secondary: 0.18 0.01 280;
+    --secondary-foreground: 0.97 0 0;
+    --muted: 0.2 0.01 280;
+    --muted-foreground: 0.6 0.02 280;
+    --accent: 0.7 0.22 30;
+    --accent-foreground: 0.97 0 0;
+    --destructive: 0.6 0.22 25;
+    --destructive-foreground: 0.97 0 0;
+    --border: 0.25 0.02 280;
+    --input: 0.22 0.02 280;
+    --ring: 0.65 0.28 340;
+    --chart-1: 0.65 0.28 340;
+    --chart-2: 0.7 0.22 30;
+    --chart-3: 0.75 0.18 60;
+    --chart-4: 0.6 0.25 280;
+    --chart-5: 0.55 0.2 200;
+    --sidebar: 0.12 0.01 280;
+    --sidebar-foreground: 0.97 0 0;
+    --sidebar-primary: 0.65 0.28 340;
+    --sidebar-primary-foreground: 0.97 0 0;
+    --sidebar-accent: 0.18 0.01 280;
+    --sidebar-accent-foreground: 0.97 0 0;
+    --sidebar-border: 0.25 0.02 280;
+    --sidebar-ring: 0.65 0.28 340;
+    /* Custom tokens */
+    --neon-pink: oklch(0.65 0.28 340);
+    --neon-orange: oklch(0.72 0.22 30);
+    --gold: oklch(0.82 0.18 80);
+    --glass-bg: oklch(0.18 0.01 280 / 0.6);
+    --glass-border: oklch(0.4 0.05 280 / 0.3);
+  }
+
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    background: oklch(0.1 0 0);
+    color: oklch(0.97 0 0);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.35 0.05 280 / 0.5);
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: oklch(0.18 0.01 280 / 0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid oklch(0.4 0.05 280 / 0.25);
+    border-radius: 1rem;
+  }
+
+  .glass-card-strong {
+    background: oklch(0.14 0.01 280 / 0.85);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid oklch(0.4 0.05 280 / 0.3);
+    border-radius: 1rem;
+  }
+
+  .btn-gradient {
+    background: linear-gradient(135deg, oklch(0.65 0.28 340), oklch(0.72 0.22 30));
+    color: white;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-gradient::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, oklch(0.72 0.28 340), oklch(0.78 0.22 30));
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .btn-gradient:hover::before {
+    opacity: 1;
+  }
+
+  .btn-gradient:active {
+    transform: scale(0.97);
+  }
+
+  .neon-border {
+    border: 1px solid oklch(0.65 0.28 340 / 0.5);
+    box-shadow: 0 0 12px oklch(0.65 0.28 340 / 0.2), inset 0 0 12px oklch(0.65 0.28 340 / 0.05);
+  }
+
+  .neon-glow {
+    box-shadow: 0 0 20px oklch(0.65 0.28 340 / 0.4), 0 0 40px oklch(0.65 0.28 340 / 0.2);
+  }
+
+  .gold-text {
+    background: linear-gradient(135deg, oklch(0.82 0.18 80), oklch(0.9 0.15 60));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, oklch(0.65 0.28 340), oklch(0.72 0.22 30));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hover-scale {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .hover-scale:hover {
+    transform: scale(1.03);
+  }
+
+  .hover-scale:active {
+    transform: scale(0.97);
+  }
+
+  .page-container {
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-bottom: 80px;
+  }
+
+  .bottom-nav-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+@layer utilities {
+  /* Radar pulse animation */
+  @keyframes radar-pulse {
+    0% { transform: scale(0.5); opacity: 0.8; }
+    100% { transform: scale(2.5); opacity: 0; }
+  }
+
+  @keyframes radar-pulse-2 {
+    0% { transform: scale(0.5); opacity: 0.6; }
+    100% { transform: scale(2.5); opacity: 0; }
+  }
+
+  @keyframes radar-pulse-3 {
+    0% { transform: scale(0.5); opacity: 0.4; }
+    100% { transform: scale(2.5); opacity: 0; }
+  }
+
+  .animate-radar-1 {
+    animation: radar-pulse 2.5s ease-out infinite;
+  }
+
+  .animate-radar-2 {
+    animation: radar-pulse-2 2.5s ease-out infinite 0.6s;
+  }
+
+  .animate-radar-3 {
+    animation: radar-pulse-3 2.5s ease-out infinite 1.2s;
+  }
+
+  /* Spin animation for lucky wheel */
+  @keyframes spin-wheel {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(var(--spin-degrees, 1440deg)); }
+  }
+
+  /* Gift fly animation */
+  @keyframes gift-fly {
+    0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+  }
+
+  .animate-gift-fly {
+    animation: gift-fly 2s ease-out forwards;
+  }
+
+  /* Fade in */
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.4s ease-out forwards;
+  }
+
+  /* Slide up */
+  @keyframes slide-up {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.3s ease-out forwards;
+  }
+
+  /* Glow pulse */
+  @keyframes glow-pulse {
+    0%, 100% { box-shadow: 0 0 20px oklch(0.65 0.28 340 / 0.4); }
+    50% { box-shadow: 0 0 40px oklch(0.65 0.28 340 / 0.7), 0 0 60px oklch(0.72 0.22 30 / 0.3); }
+  }
+
+  .animate-glow-pulse {
+    animation: glow-pulse 2s ease-in-out infinite;
+  }
+
+  /* Scan line */
+  @keyframes scan-line {
+    0% { top: 0%; }
+    100% { top: 100%; }
+  }
+
+  .animate-scan {
+    animation: scan-line 2s linear infinite;
+  }
+
+  /* Bounce subtle */
+  @keyframes bounce-subtle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .animate-bounce-subtle {
+    animation: bounce-subtle 2s ease-in-out infinite;
+  }
+
+  /* Shimmer */
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  .animate-shimmer {
+    background: linear-gradient(90deg, transparent 0%, oklch(0.97 0 0 / 0.1) 50%, transparent 100%);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+}
